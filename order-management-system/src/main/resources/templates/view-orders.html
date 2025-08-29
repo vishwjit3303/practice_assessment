@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>View Orders</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+</head>
+<body class="bg-gray-100 p-6">
+<div class="max-w-6xl mx-auto bg-white p-8 rounded shadow">
+    <h1 class="text-2xl font-bold mb-6">Orders</h1>
+    <div th:if="${error}" class="text-red-500 mb-4" th:text="${error}"></div>
+    <table class="w-full border-collapse">
+        <thead>
+        <tr class="bg-gray-200">
+            <th class="p-2 border">Order ID</th>
+            <th class="p-2 border">Customer ID</th>
+            <th class="p-2 border">Order Date</th>
+            <th class="p-2 border">Status</th>
+            <th class="p-2 border">Total Amount</th>
+            <th class="p-2 border">Items</th>
+            <th class="p-2 border">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="order : ${orders}">
+            <td class="p-2 border" th:text="${order.orderId}"></td>
+            <td class="p-2 border" th:text="${order.customerId}"></td>
+            <td class="p-2 border" th:text="${order.orderDate}"></td>
+            <td class="p-2 border" th:text="${order.status}"></td>
+            <td class="p-2 border" th:text="'$' + ${order.totalAmount}"></td>
+            <td class="p-2 border">
+                <ul>
+                    <li th:each="item : ${order.items}" th:text="${item.productName} + ' (Qty: ' + ${item.quantity} + ', $' + ${item.subtotal} + ')'"></li>
+                </ul>
+            </td>
+            <td class="p-2 border">
+                <a th:href="@{/orders/update-status(orderId=${order.orderId})}" class="text-blue-500 hover:underline">Update Status</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <a href="/orders" class="block mt-4 text-blue-500 hover:underline">Back to Home</a>
+</div>
+</body>
+</html>

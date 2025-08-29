@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Order</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+</head>
+<body class="bg-gray-100 p-6">
+<div class="max-w-4xl mx-auto bg-white p-8 rounded shadow">
+    <h1 class="text-2xl font-bold mb-6">Create New Order</h1>
+    <div th:if="${error}" class="text-red-500 mb-4" th:text="${error}"></div>
+    <form action="/orders/create" method="post" class="space-y-4">
+        <div>
+            <label class="block font-medium">Customer ID</label>
+            <input type="text" name="customerId" class="w-full p-2 border rounded" required>
+        </div>
+        <div id="items">
+            <div class="item mb-4 p-4 border rounded">
+                <label class="block font-medium">Product ID</label>
+                <input type="text" name="productIds" class="w-full p-2 border rounded" required>
+                <label class="block font-medium mt-2">Product Name</label>
+                <input type="text" name="productNames" class="w-full p-2 border rounded" required>
+                <label class="block font-medium mt-2">Quantity</label>
+                <input type="number" name="quantities" min="1" class="w-full p-2 border rounded" required>
+                <label class="block font-medium mt-2">Unit Price</label>
+                <input type="number" name="unitPrices" step="0.01" min="0.01" class="w-full p-2 border rounded" required>
+            </div>
+        </div>
+        <button type="button" onclick="addItem()" class="bg-blue-500 text-white p-2 rounded hover:bg-blue-600">Add Another Item</button>
+        <button type="submit" class="bg-green-500 text-white p-2 rounded hover:bg-green-600">Create Order</button>
+    </form>
+    <a href="/orders" class="block mt-4 text-blue-500 hover:underline">Back to Home</a>
+</div>
+<script>
+    function addItem() {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'item mb-4 p-4 border rounded';
+        itemDiv.innerHTML = `
+            <label class="block font-medium">Product ID</label>
+            <input type="text" name="productIds" class="w-full p-2 border rounded" required>
+            <label class="block font-medium mt-2">Product Name</label>
+            <input type="text" name="productNames" class="w-full p-2 border rounded" required>
+            <label class="block font-medium mt-2">Quantity</label>
+            <input type="number" name="quantities" min="1" class="w-full p-2 border rounded" required>
+            <label class="block font-medium mt-2">Unit Price</label>
+            <input type="number" name="unitPrices" step="0.01" min="0.01" class="w-full p-2 border rounded" required>
+        `;
+        document.getElementById('items').appendChild(itemDiv);
+    }
+</script>
+</body>
+</html>

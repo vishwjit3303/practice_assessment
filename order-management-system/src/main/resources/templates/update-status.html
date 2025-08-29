@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Update Order Status</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+</head>
+<body class="bg-gray-100 p-6">
+<div class="max-w-4xl mx-auto bg-white p-8 rounded shadow">
+    <h1 class="text-2xl font-bold mb-6">Update Order Status</h1>
+    <div th:if="${error}" class="text-red-500 mb-4" th:text="${error}"></div>
+    <form action="/orders/update-status" method="post" class="space-y-4">
+        <input type="hidden" name="orderId" th:value="${order.orderId}">
+        <div>
+            <label class="block font-medium">Order ID</label>
+            <input type="text" th:value="${order.orderId}" disabled class="w-full p-2 border rounded">
+        </div>
+        <div>
+            <label class="block font-medium">Current Status</label>
+            <input type="text" th:value="${order.status}" disabled class="w-full p-2 border rounded">
+        </div>
+        <div>
+            <label class="block font-medium">New Status</label>
+            <select name="status" class="w-full p-2 border rounded" required>
+                <option th:each="status : ${statuses}" th:value="${status}" th:text="${status}"></option>
+            </select>
+        </div>
+        <button type="submit" class="bg-green-500 text-white p-2 rounded hover:bg-green-600">Update Status</button>
+    </form>
+    <a href="/orders" class="block mt-4 text-blue-500 hover:underline">Back to Home</a>
+</div>
+</body>
+</html>
